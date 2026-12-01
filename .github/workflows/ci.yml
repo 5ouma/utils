@@ -54,7 +54,7 @@ jobs:
       contents: read
     needs: detect
     if: ${{ needs.detect.outputs.hooks || needs.detect.outputs.ci }}
-    runs-on: Ubuntu-Slim
+    runs-on: ubuntu-slim
     defaults:
       run:
         working-directory: pre-commit/hooks
@@ -86,7 +86,7 @@ jobs:
       contents: read
     needs: detect
     if: ${{ needs.detect.outputs.hooks || needs.detect.outputs.ci }}
-    runs-on: Ubuntu-Slim
+    runs-on: ubuntu-slim
     defaults:
       run:
         working-directory: pre-commit/hooks
@@ -112,7 +112,7 @@ jobs:
       contents: read
     needs: detect
     if: ${{ needs.detect.outputs.hooks || needs.detect.outputs.ci }}
-    runs-on: Ubuntu-Slim
+    runs-on: ubuntu-slim
     defaults:
       run:
         working-directory: pre-commit/hooks

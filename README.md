@@ -30,7 +30,7 @@ jobs:
     permissions:
       pull-requests: write
     if: ${{ github.event.pull_request.user.login == 'renovate[bot]' && github.event.pull_request.merged }}
-    runs-on: Ubuntu-Slim
+    runs-on: ubuntu-slim
     steps:
       - uses: 5ouma/utils/label-past-pr@v0.13.3
         with:
@@ -43,7 +43,7 @@ jobs:
 ```yml
 jobs:
   job:
-    runs-on: Ubuntu-Slim
+    runs-on: ubuntu-slim
     steps:
       - uses: 5ouma/utils/pre-commit@v0.13.3
         with:
