@@ -1,7 +1,7 @@
 #!/usr/bin/env -S deno run -EN='api.notion.com' --allow-run='git,op'
 
 import { git } from "jsr:@roka/git@0.4.0";
-import gitUrlParse from "npm:git-url-parse@16.1.0";
+import gitUrlParse from "npm:git-url-parse@16.1.1";
 import { item } from "npm:@1password/op-js@0.1.13";
 import Notion from "npm:@notionhq/client@5.34.0";
 
