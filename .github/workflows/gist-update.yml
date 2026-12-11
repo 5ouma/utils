@@ -22,7 +22,7 @@ jobs:
 
     steps:
       - name: ⬆️ Update OPML in Gist
-        uses: 5ouma/opml-generator@v1.1.2
+        uses: 5ouma/opml-generator@v1.1.3
         with:
           username: ${{ github.repository_owner }}
           feeds: ${{ secrets.FEEDS_GIST_ID }}
