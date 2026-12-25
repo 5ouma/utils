@@ -39,7 +39,13 @@ jobs:
               repo: context.repo.repo,
             })).data.find((pr) => pr.head.ref.startsWith("tagpr-from-") && pr.head.repo.owner.login === context.repo.owner);
 
-            if (!pr || Date.now() - new Date(pr.created_at).getTime() < 30 * 24 * 60 * 60 * 1000) return;
+            const latest = (await github.rest.pulls.list({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "closed",
+            })).data.find((pr) => pr.merged_at);
+
+            if (!pr || !latest || latest.number - pr.number < 50) return;
 
             await github.rest.pulls.merge({
               owner: context.repo.owner,
