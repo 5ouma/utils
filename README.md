@@ -18,6 +18,23 @@
 
 ## 🐙 GitHub Composite Actions
 
+### 🔀 Auto Merge Release
+
+```yml
+jobs:
+  job:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: 5ouma/utils/auto-merge-release@v0.14.0
+        with:
+          client-id: ${{ vars.CLIENT_ID }}
+          private-key: ${{ vars.PRIVATE_KEY }}
+          target-branch: tagpr-from- # Optional
+          minimum-pr-gap: "50" # Optional
+          pr-title-prefix-from: "Release:" # Optional
+          pr-title-prefix-to: "chore(release):" # Optional
+```
+
 ### 🏷️ Label Past Pull Requests
 
 ```yml
