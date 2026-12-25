@@ -11,6 +11,11 @@ labels:
     matcher:
       commits: ^feat(\([\w-]+\))?!?:\s.+
 
+  - label: 🔀 Auto Merge Release PR
+    sync: true
+    matcher:
+      files: auto-merge-release-pr/**
+
   - label: 🏷️ Label Past Pull Requests
     sync: true
     matcher:

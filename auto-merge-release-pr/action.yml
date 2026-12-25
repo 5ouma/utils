@@ -1,0 +1,73 @@
+name: 🔀 Auto Merge Release PR
+description: Automatically merge release PRs that are older than the latest merged PR
+
+inputs:
+  client-id:
+    description: GitHub App Client ID
+    required: true
+  private-key:
+    description: GitHub App Private Key
+    required: true
+  target-branch:
+    description: Target branch for the release PRs
+    required: false
+    default: tagpr-from-
+  minimum-pr-gap:
+    description: Minimum gap between the latest merged PR and the release PR to auto merge
+    required: false
+    default: "50"
+  pr-title-prefix-from:
+    description: Prefix to replace in the PR title when merging
+    required: false
+    default: "Release:"
+  pr-title-prefix-to:
+    description: Prefix to replace in the PR title when merging
+    required: false
+    default: "chore(release):"
+
+runs:
+  using: composite
+
+  steps:
+    - name: 💳 Create GitHub App Token
+      id: app-token
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+      with:
+        client-id: ${{ inputs.client-id }}
+        private-key: ${{ inputs.private-key }}
+        permission-contents: write
+        permission-pull-requests: read
+
+    - name: 🔀 Auto merge release PR
+      uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+      with:
+        github-token: ${{ steps.app-token.outputs.token }}
+        script: |
+          const pr = (await github.rest.pulls.list({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+          })).data.find((pr) => pr.head.ref.startsWith(process.env.targetBranch) && pr.head.repo.owner.login === context.repo.owner);
+
+          const latest = (await github.rest.pulls.list({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            state: "closed",
+            sort: "updated",
+            direction: "desc",
+            per_page: 100,
+          })).data.find((pr) => pr.merged_at);
+
+          if (!pr || !latest || latest.number - pr.number < parseInt(process.env.minimumPrGap)) return;
+
+          await github.rest.pulls.merge({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            pull_number: pr.number,
+            commit_title: pr.title.replace(process.env.prTitlePrefixFrom, process.env.prTitlePrefixTo),
+            merge_method: "squash",
+          });
+      env:
+        targetBranch: ${{ inputs.target-branch }}
+        minimumPrGap: ${{ inputs.minimum-pr-gap }}
+        prTitlePrefixFrom: ${{ inputs.pr-title-prefix-from }}
+        prTitlePrefixTo: ${{ inputs.pr-title-prefix-to }}

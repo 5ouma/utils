@@ -6,6 +6,8 @@ changelog:
   categories:
     - title: 🐙 GitHub Actions
       labels: [🐙 GitHub Actions]
+    - title: 🔀 Auto Merge Release PR
+      labels: [🔀 Auto Merge Release PR]
     - title: 🏷️ Label Past Pull Requests
       labels: [🏷️ Label Past Pull Requests]
     - title: 🚸 pre-commit
