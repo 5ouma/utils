@@ -13,13 +13,17 @@ workflows:
     '.github/workflows/gist-update.yml':
         - '5ouma/opml-generator@v1.1.3'
     '.github/workflows/label-past-pr.yml':
-        - '5ouma/utils@v0.14.0'
+        - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
     '.github/workflows/labeler.yml':
         - 'fuxingloh/multi-labeler@v5.0.0'
     '.github/workflows/merge-gatekeeper.yml':
         - 'upsidr/merge-gatekeeper@v2.1.0'
     '.github/workflows/pre-commit.yml':
-        - '5ouma/utils@v0.14.0'
+        - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
+        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+        - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
+        - 'j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
+        - 'pre-commit-ci/lite-action@062bca0919bc9d6e66755cc05074b70c77e111fc'
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.5.0'
@@ -32,18 +36,6 @@ dependencies:
         repo_id: 757310537
         uses:
             - 'denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed'
-    '5ouma/utils@v0.14.0':
-        ref: 'v0.14.0'
-        commit: 'sha1-81ee1d3bf9b614b97e1c36284e0d6f20a618f42f'
-        owner_id: 101255979
-        repo_id: 849736738
-        uses:
-            - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
-            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-            - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
-            - 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
-            - 'j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2'
-            - 'pre-commit-ci/lite-action@062bca0919bc9d6e66755cc05074b70c77e111fc'
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
         commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
