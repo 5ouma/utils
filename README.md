@@ -25,7 +25,7 @@ jobs:
   job:
     runs-on: ubuntu-slim
     steps:
-      - uses: 5ouma/utils/auto-merge-release@v0.14.0
+      - uses: 5ouma/utils/auto-merge-release@v0.15.0
         with:
           client-id: ${{ vars.CLIENT_ID }}
           private-key: ${{ vars.PRIVATE_KEY }}
@@ -49,7 +49,7 @@ jobs:
     if: ${{ github.event.pull_request.user.login == 'renovate[bot]' && github.event.pull_request.merged }}
     runs-on: ubuntu-slim
     steps:
-      - uses: 5ouma/utils/label-past-pr@v0.14.0
+      - uses: 5ouma/utils/label-past-pr@v0.15.0
         with:
           branch: renovate/ # Optional
           label: past-pr
@@ -62,7 +62,7 @@ jobs:
   job:
     runs-on: ubuntu-slim
     steps:
-      - uses: 5ouma/utils/pre-commit@v0.14.0
+      - uses: 5ouma/utils/pre-commit@v0.15.0
         with:
           config: /path/to/pre-commit-config.yml # Optional
           token: ${{ secrets.GITHUB_TOKEN }} # Optional
@@ -78,7 +78,7 @@ jobs:
   job:
     runs-on: Ubuntu-Latest
     steps:
-      - uses: 5ouma/utils/setup-bun-with-cache@v0.14.0
+      - uses: 5ouma/utils/setup-bun-with-cache@v0.15.0
 ```
 
 ## 🏷️ Labeler
@@ -105,7 +105,7 @@ default_install_hook_types:
 
 repos:
   - repo: https://github.com/5ouma/utils
-    rev: v0.14.0
+    rev: v0.15.0
     hooks:
       - id: upload-git-commit-notion
 ```
@@ -119,6 +119,6 @@ repos:
 
 ```json
 {
-  "extends": ["github>5ouma/utils#v0.14.0", "github>5ouma/utils:labels#v0.14.0"]
+  "extends": ["github>5ouma/utils#v0.15.0", "github>5ouma/utils:labels#v0.14.0"]
 }
 ```
