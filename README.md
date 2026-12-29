@@ -26,13 +26,12 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: 5ouma/utils/auto-merge-release@v0.14.0
-        with:
-          client-id: ${{ vars.CLIENT_ID }}
-          private-key: ${{ vars.PRIVATE_KEY }}
-          target-branch: tagpr-from- # Optional
-          minimum-pr-gap: "50" # Optional
-          pr-title-prefix-from: "Release:" # Optional
-          pr-title-prefix-to: "chore(release):" # Optional
+        # with:
+          # token: ${{ secrets.GITHUB_TOKEN }}
+          # target-branch: tagpr-from-
+          # minimum-pr-gap: "50"
+          # pr-title-prefix-from: "Release:"
+          # pr-title-prefix-to: "chore(release):"
 ```
 
 ### 🏷️ Label Past Pull Requests
@@ -51,7 +50,7 @@ jobs:
     steps:
       - uses: 5ouma/utils/label-past-pr@v0.14.0
         with:
-          branch: renovate/ # Optional
+          # branch: renovate/
           label: past-pr
 ```
 
@@ -63,9 +62,9 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: 5ouma/utils/pre-commit@v0.14.0
-        with:
-          config: /path/to/pre-commit-config.yml # Optional
-          token: ${{ secrets.GITHUB_TOKEN }} # Optional
+        # with:
+          # config: /path/to/pre-commit-config.yml
+          # token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 > [!IMPORTANT]
