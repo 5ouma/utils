@@ -4,62 +4,62 @@ labels:
   - label: 🧨 Breaking Change
     sync: true
     matcher:
-      commits: ^\w+(\([\w-]+\))?!:\s.+
+      commits: ^\w+(\([\w-]+(/[\w-]+)?\))?!:\s.+
 
   - label: 🎉 New Feature
     sync: true
     matcher:
-      commits: ^feat(\([\w-]+\))?!?:\s.+
+      commits: ^feat(\([\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🧰 Bug
     sync: true
     matcher:
-      commits: ^fix(\((?!deps)[\w-]+\))?!?:\s.+
+      commits: ^fix(\((?!deps)[\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 📖 Documentation
     sync: true
     matcher:
-      commits: ^docs(\([\w-]+\))?!?:\s.+
+      commits: ^docs(\([\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🎨 Style
     sync: true
     matcher:
-      commits: ^style(\([\w-]+\))?!?:\s.+
+      commits: ^style(\([\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🧹 Refactoring
     sync: true
     matcher:
-      commits: ^refactor(\([\w-]+\))?!?:\s.+
+      commits: ^refactor(\([\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🏎️ Performance
     sync: true
     matcher:
-      commits: ^perf(\([\w-]+\))?!?:\s.+
+      commits: ^perf(\([\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🧪 Testing
     sync: true
     matcher:
-      commits: ^test(\([\w-]+\))?!?:\s.+
+      commits: ^test(\([\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🔨 Build
     sync: true
     matcher:
-      commits: ^build(\((?!deps)\w+\))?!?:\s.+
+      commits: ^build(\((?!deps)[\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🎽 CI
     sync: true
     matcher:
-      commits: ^ci(\([\w-]+\))?!?:\s.+
+      commits: ^ci(\([\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🔧 Maintenance
     sync: true
     matcher:
-      commits: ^chore(\((?!deps|release)[\w-]+\))?!?:\s.+
+      commits: ^chore(\((?!deps|release)[\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: ◀️ Revert
     sync: true
     matcher:
-      commits: ^revert(\([\w-]+\))?!?:\s.+
+      commits: ^revert(\([\w-]+(/[\w-]+)?\))?!?:\s.+
 
   - label: 🚀 Release
     sync: true
